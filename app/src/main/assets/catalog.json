@@ -1,0 +1,101 @@
+{
+  "rows": [
+    { "title": "Video on demand", "streams": ["tears-dash", "tears-hls", "bipbop-hls", "bunny-hls"] },
+    { "title": "Live with DVR", "streams": ["testcard-dash-live", "akamai-hls-live"] },
+    { "title": "Protected", "streams": ["tears-dash-widevine", "tears-dash-widevine-hevc"] },
+    { "title": "Formats", "streams": ["screens-mp4", "bipbop-hls", "tears-dash"] }
+  ],
+  "streams": [
+    {
+      "id": "tears-dash",
+      "title": "Tears of Steel",
+      "description": "Blender open movie in DASH: an H.264 ladder from 240p to 1080p.",
+      "format": "dash",
+      "uri": "https://storage.googleapis.com/wvmedia/clear/h264/tears/tears.mpd",
+      "poster": "tears",
+      "tags": ["DASH", "H.264", "1080p"]
+    },
+    {
+      "id": "tears-hls",
+      "title": "Tears of Steel (HLS)",
+      "description": "The same film as HLS, with alternative audio and subtitles in several languages.",
+      "format": "hls",
+      "uri": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
+      "poster": "tears-hls",
+      "tags": ["HLS", "Subtitles", "Audio tracks"]
+    },
+    {
+      "id": "bipbop-hls",
+      "title": "Bip-Bop Advanced",
+      "description": "HLS test stream in fragmented MP4 with many renditions, audio groups and captions.",
+      "format": "hls",
+      "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8",
+      "poster": "bipbop",
+      "tags": ["HLS", "fMP4", "Captions"]
+    },
+    {
+      "id": "bunny-hls",
+      "title": "Big Buck Bunny",
+      "description": "Blender open movie as classic HLS with MPEG-TS segments.",
+      "format": "hls",
+      "uri": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+      "poster": "bunny",
+      "tags": ["HLS", "MPEG-TS"]
+    },
+    {
+      "id": "testcard-dash-live",
+      "title": "Test Card Live",
+      "description": "DASH-IF live simulator with a five-minute DVR window: pause, scrub back, then go live again.",
+      "format": "dash",
+      "uri": "https://livesim2.dashif.org/livesim2/tsbd_300/testpic_2s/Manifest.mpd",
+      "live": true,
+      "poster": "testcard",
+      "tags": ["DASH", "Live", "DVR 5 min"]
+    },
+    {
+      "id": "akamai-hls-live",
+      "title": "Live Test Channel",
+      "description": "A 24/7 live HLS test channel up to 1080p.",
+      "format": "hls",
+      "uri": "https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8",
+      "live": true,
+      "poster": "channel",
+      "tags": ["HLS", "Live"]
+    },
+    {
+      "id": "tears-dash-widevine",
+      "title": "Tears of Steel (Widevine)",
+      "description": "Common Encryption (cenc) with keys from the Widevine test license server.",
+      "format": "dash",
+      "uri": "https://storage.googleapis.com/wvmedia/cenc/h264/tears/tears.mpd",
+      "drm": {
+        "scheme": "widevine",
+        "licenseUri": "https://proxy.uat.widevine.com/proxy?video_id=2015_tears&provider=widevine_test"
+      },
+      "poster": "tears-drm",
+      "tags": ["DASH", "Widevine", "H.264"]
+    },
+    {
+      "id": "tears-dash-widevine-hevc",
+      "title": "Tears of Steel (Widevine HEVC)",
+      "description": "The protected stream in HEVC: needs a hardware HEVC decoder.",
+      "format": "dash",
+      "uri": "https://storage.googleapis.com/wvmedia/cenc/hevc/tears/tears.mpd",
+      "drm": {
+        "scheme": "widevine",
+        "licenseUri": "https://proxy.uat.widevine.com/proxy?video_id=2015_tears&provider=widevine_test"
+      },
+      "poster": "tears-hevc",
+      "tags": ["DASH", "Widevine", "HEVC"]
+    },
+    {
+      "id": "screens-mp4",
+      "title": "Android Screens",
+      "description": "A ten-second progressive MP4: the simplest source, no manifest.",
+      "format": "progressive",
+      "uri": "https://storage.googleapis.com/exoplayer-test-media-1/mp4/android-screens-10s.mp4",
+      "poster": "screens",
+      "tags": ["MP4", "Progressive"]
+    }
+  ]
+}
